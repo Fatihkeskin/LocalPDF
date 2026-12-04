@@ -1,0 +1,21 @@
+{
+	"name": "localpdf",
+	"private": true,
+	"version": "1.0.0",
+	"description": "Privacy-first PDF compressor that runs entirely in the browser.",
+	"type": "module",
+	"license": "AGPL-3.0-or-later",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"mupdf": "^1.28.6"
+	},
+	"devDependencies": {
+		"typescript": "^7.0.2",
+		"vite": "^8.4.1"
+	}
+}
