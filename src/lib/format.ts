@@ -16,6 +16,16 @@ export function formatPercent(value: number): string {
 	return `${Math.round(value)}%`
 }
 
+export function baseName(name: string): string {
+	return (
+		name
+			.replace(/\.pdf$/i, "")
+			.replace(/[\\/:*?"<>|]+/g, "-")
+			.replace(/\s+/g, " ")
+			.trim() || "document"
+	)
+}
+
 const SUFFIX: Record<Mode, string> = {
 	balanced: "compressed",
 	small: "small",
@@ -23,13 +33,7 @@ const SUFFIX: Record<Mode, string> = {
 }
 
 export function outputFilename(name: string, mode: Mode): string {
-	const base =
-		name
-			.replace(/\.pdf$/i, "")
-			.replace(/[\\/:*?"<>|]+/g, "-")
-			.replace(/\s+/g, " ")
-			.trim() || "document"
-	return `${base}-${SUFFIX[mode]}.pdf`
+	return `${baseName(name)}-${SUFFIX[mode]}.pdf`
 }
 
 export function plural(count: number, one: string, many: string): string {

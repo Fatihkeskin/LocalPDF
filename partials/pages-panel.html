@@ -1,0 +1,85 @@
+<div id="pages-actions">
+	<h3 class="tool-title" id="pages-title">Organize pages</h3>
+	<p class="tool-intro" id="pages-intro">
+		Drag pages into a new order, rotate them, or remove the ones you don't need — then save a new PDF.
+	</p>
+
+	<label class="dropzone is-compact" id="pages-drop" for="pages-input">
+		<span class="dz-icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 16V4" />
+				<path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+				<path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+			</svg>
+		</span>
+		<span class="dz-title" id="pages-drop-title">Drop your PDF here</span>
+		<span class="dz-sub">or <span class="dz-link">browse files</span></span>
+		<span class="dz-hint" id="pages-hint">PDF only · up to 100 MB · up to 200 pages · stays on this device</span>
+		<input id="pages-input" class="sr-only" type="file" accept="application/pdf,.pdf" />
+	</label>
+
+	<div class="pages-files" id="pages-files" hidden></div>
+
+	<p class="thumbs-status" id="thumbs-status" aria-live="polite"></p>
+	<div class="page-grid" id="thumb-grid"></div>
+
+	<div class="split-block" id="split-block" hidden>
+		<label class="field-label" for="split-ranges">Page ranges</label>
+		<div class="split-row">
+			<input
+				class="text-input"
+				id="split-ranges"
+				type="text"
+				inputmode="numeric"
+				placeholder="1-3, 5, 8-10"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+			<button class="button ghost" id="split-each" type="button">One page each</button>
+		</div>
+		<p class="field-hint">Numbers follow the order of the thumbnails above. Each range becomes its own PDF.</p>
+	</div>
+
+	<div class="notice" id="pages-error" role="alert" hidden>
+		<span class="notice-icon" aria-hidden="true">!</span>
+		<div>
+			<p class="notice-title" id="pages-error-text"></p>
+			<p class="notice-hint" id="pages-error-hint"></p>
+		</div>
+	</div>
+
+	<button class="button primary compress" id="pages-run" type="button" disabled>Save PDF</button>
+
+	<div class="progress-panel" id="pages-progress" hidden>
+		<div class="progress-row">
+			<span class="progress-stage" id="pages-stage" aria-live="polite">Starting…</span>
+			<span class="progress-value" id="pages-value">0%</span>
+		</div>
+		<div
+			class="progress-track"
+			role="progressbar"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow="0"
+			aria-labelledby="pages-stage"
+		>
+			<div class="progress-fill" id="pages-fill"></div>
+		</div>
+		<p class="progress-hint">Everything happens in this tab. Keep it open until the file is ready.</p>
+	</div>
+</div>
+
+<section class="result" id="pages-result" hidden aria-live="polite" aria-labelledby="pages-result-title">
+	<div class="result-head">
+		<span class="result-badge">Done</span>
+		<h2 id="pages-result-title">Your PDF is ready</h2>
+		<p class="result-file" id="pages-result-meta"></p>
+	</div>
+
+	<div class="downloads" id="pages-downloads"></div>
+	<ul class="warnings" id="pages-notes" hidden></ul>
+
+	<div class="actions">
+		<button class="button ghost" id="pages-restart" type="button">Start over</button>
+	</div>
+</section>

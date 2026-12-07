@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Compress PDF without uploading it — LocalPDF</title>
+		<meta
+			name="description"
+			content="Compress a PDF inside your browser. Three modes, a progress bar, and no upload: the file never leaves your device. Free, no account."
+		/>
+		<meta name="theme-color" content="#f7f5ef" />
+		<meta name="referrer" content="no-referrer" />
+		<link rel="canonical" href="https://localpdf.squish.workers.dev/compress-pdf/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Compress PDF without uploading it — LocalPDF" />
+		<meta property="og:description" content="Three compression modes, verified output, and no upload step at all." />
+		<meta property="og:url" content="https://localpdf.squish.workers.dev/compress-pdf/" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+		/>
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b5e46'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M18 8v4h4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"
+		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "LocalPDF — Compress PDF",
+				"applicationCategory": "UtilitiesApplication",
+				"operatingSystem": "Any modern browser",
+				"url": "https://localpdf.squish.workers.dev/compress-pdf/",
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+				"description": "Compress a PDF entirely in your browser with WebAssembly. Nothing is uploaded."
+			}
+		</script>
+	</head>
+	<body data-tool="compress">
+		<div class="page">
+			<header class="site-header">
+				<a class="brand" href="/" aria-label="LocalPDF home">
+					<span class="brand-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+							<path d="M7 3h7l4 4v14H7z" />
+							<path d="M14 3v4h4" />
+						</svg>
+					</span>
+					<span>LocalPDF</span>
+				</a>
+				<span class="badge-local"><span class="dot" aria-hidden="true"></span>100% local</span>
+			</header>
+
+			<main>
+				<section class="hero">
+					<h1>Compress a PDF<br /><em>without uploading it.</em></h1>
+					<p class="lede">
+						The document is read from disk into this tab and rewritten with MuPDF compiled to WebAssembly. There is no
+						server to send it to — the app is a static bundle.
+					</p>
+				</section>
+
+				<nav class="tool-tabs" aria-label="PDF tools">
+					<a class="tab" href="/compress-pdf/" aria-current="page">Compress</a>
+					<a class="tab" href="/merge-pdf/">Merge</a>
+					<a class="tab" href="/split-pdf/">Split</a>
+					<a class="tab" href="/organize-pdf/">Organize</a>
+				</nav>
+
+				<section class="workspace" aria-labelledby="tool-title">
+					<h2 class="sr-only" id="tool-title">Compress a PDF</h2>
+					<div id="panel-compress">
+						<!-- @include partials/compress-panel.html -->
+					</div>
+				</section>
+
+				<section class="details" aria-labelledby="details-title">
+					<h2 id="details-title">What each mode does</h2>
+					<p>
+						<strong>Quality</strong> is lossless: duplicate objects, unused resources and uncompressed streams are
+						cleaned up, and images are left exactly as they were. <strong>Balanced</strong> resamples photographic
+						images to roughly 200 dpi with a 12 megapixel budget, which is sharp on screen and in print.
+						<strong>Small</strong> drops to about 150 dpi and a 1400 px longest edge for email attachments.
+					</p>
+					<h2>Why the result is verified</h2>
+					<p>
+						After saving, the tool reopens its own output and compares the text layer, links, accessibility tags and
+						metadata against the original. If anything structural changed, or the new file isn't actually smaller,
+						you get your original bytes back with a note saying so.
+					</p>
+				</section>
+
+				<section class="faq" aria-labelledby="faq-title">
+					<h2 id="faq-title">Questions</h2>
+					<h3>Is my PDF uploaded anywhere?</h3>
+					<p>No. There is no upload endpoint in this app, no backend and no API. The compression runs in a Web Worker in this tab.</p>
+					<h3>Does it work offline?</h3>
+					<p>The engine is about 10 MB of WebAssembly and is fetched on your first job. After that the browser caches it and the tool needs no connection.</p>
+					<h3>Will links and accessibility tags survive?</h3>
+					<p>In Balanced and Quality, yes — and the result panel tells you what was kept. Small changes images only, never the text layer.</p>
+					<h3>My file didn't get smaller. Why?</h3>
+					<p>It was already optimised, or its images were too large to recompress safely. Rather than hand you a worse file, LocalPDF returns the original and says so.</p>
+					<h3>Is there a size limit?</h3>
+					<p>100 MB per file. The limit exists because everything is held in this tab's memory.</p>
+				</section>
+
+				<section class="privacy" aria-labelledby="privacy-title">
+					<h2 id="privacy-title">Private by construction</h2>
+					<div class="privacy-grid">
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">01</span>
+							<h3>We don't store your PDF</h3>
+							<p>There is no upload step and no server-side copy. The file is read from disk into this tab's memory.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">02</span>
+							<h3>No accounts, no tracking</h3>
+							<p>No sign-up, no cookies, no analytics, no third-party scripts. The page makes no requests with your document.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">03</span>
+							<h3>Works offline</h3>
+							<p>Compression runs in a Web Worker with MuPDF compiled to WebAssembly. Once loaded, it needs no connection.</p>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p>LocalPDF · PDF engine: <a href="https://github.com/ArtifexSoftware/mupdf.js" rel="noreferrer noopener" target="_blank">MuPDF.js</a> (AGPL-3.0)</p>
+				<p class="footer-note">
+					Everything runs on your device. ·
+					<a href="https://github.com/Fatihkeskin/LocalPDF" rel="noreferrer noopener" target="_blank">Source code</a>
+					(AGPL-3.0)
+				</p>
+			</footer>
+		</div>
+
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

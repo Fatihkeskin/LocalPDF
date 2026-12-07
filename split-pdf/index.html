@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Split a PDF into separate files — LocalPDF</title>
+		<meta
+			name="description"
+			content="Split a PDF by page ranges or one page per file, inside your browser. Each range becomes its own PDF. Nothing is uploaded."
+		/>
+		<meta name="theme-color" content="#f7f5ef" />
+		<meta name="referrer" content="no-referrer" />
+		<link rel="canonical" href="https://localpdf.squish.workers.dev/split-pdf/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Split a PDF into separate files — LocalPDF" />
+		<meta property="og:description" content="Page ranges in, separate PDFs out. All in the browser, no upload." />
+		<meta property="og:url" content="https://localpdf.squish.workers.dev/split-pdf/" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+		/>
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b5e46'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M18 8v4h4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"
+		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "LocalPDF — Split PDF",
+				"applicationCategory": "UtilitiesApplication",
+				"operatingSystem": "Any modern browser",
+				"url": "https://localpdf.squish.workers.dev/split-pdf/",
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+				"description": "Split a PDF into page ranges in your browser. Nothing is uploaded."
+			}
+		</script>
+	</head>
+	<body data-tool="split">
+		<div class="page">
+			<header class="site-header">
+				<a class="brand" href="/" aria-label="LocalPDF home">
+					<span class="brand-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+							<path d="M7 3h7l4 4v14H7z" />
+							<path d="M14 3v4h4" />
+						</svg>
+					</span>
+					<span>LocalPDF</span>
+				</a>
+				<span class="badge-local"><span class="dot" aria-hidden="true"></span>100% local</span>
+			</header>
+
+			<main>
+				<section class="hero">
+					<h1>Split a PDF<br /><em>into separate files.</em></h1>
+					<p class="lede">
+						Type the page ranges you want — <code>1-3, 5, 8-10</code> — and each one becomes its own PDF. Reorder or
+						drop pages first if the document needs tidying.
+					</p>
+				</section>
+
+				<nav class="tool-tabs" aria-label="PDF tools">
+					<a class="tab" href="/compress-pdf/">Compress</a>
+					<a class="tab" href="/merge-pdf/">Merge</a>
+					<a class="tab" href="/split-pdf/" aria-current="page">Split</a>
+					<a class="tab" href="/organize-pdf/">Organize</a>
+				</nav>
+
+				<section class="workspace" aria-labelledby="tool-title">
+					<h2 class="sr-only" id="tool-title">Split a PDF</h2>
+					<div id="panel-pages" data-active-tool="split">
+						<!-- @include partials/pages-panel.html -->
+					</div>
+				</section>
+
+				<section class="details" aria-labelledby="details-title">
+					<h2 id="details-title">Ranges are the whole language</h2>
+					<p>
+						<code>3</code> is one page, <code>4-9</code> is a range, and commas separate the files you want.
+						<code>1-3, 5, 8-10</code> produces three PDFs. Page numbers follow the thumbnails above, so if you moved a
+						page it is counted in its new position.
+					</p>
+					<h2>One page per file</h2>
+					<p>
+						"One page each" fills the box for you. Every page is saved as <code>name-page-N.pdf</code>, and each file
+						gets its own download link — there is no ZIP archive, so your browser may ask permission to save several
+						files.
+					</p>
+				</section>
+
+				<section class="faq" aria-labelledby="faq-title">
+					<h2 id="faq-title">Questions</h2>
+					<h3>Why are there several download links instead of one file?</h3>
+					<p>Each range is a separate PDF by design. Packaging them into a ZIP would mean building an archiver in the browser, so the files are offered individually.</p>
+					<h3>What does the range syntax accept?</h3>
+					<p>Numbers and ranges separated by commas: <code>1</code>, <code>1-5</code>, <code>1-3, 7, 10-12</code>. Open-ended ranges are not supported.</p>
+					<h3>Is the file uploaded?</h3>
+					<p>No. The PDF is opened, sliced and saved inside this tab by WebAssembly. There is no server involved.</p>
+					<h3>Can I split a 500-page document?</h3>
+					<p>Not here. The page tools preview every page as a thumbnail and cap out at 200 pages. Compression has no page limit.</p>
+					<h3>Does splitting change the pages?</h3>
+					<p>No. Each page is copied as it is, with its rotation and content intact. Images are not re-encoded.</p>
+				</section>
+
+				<section class="privacy" aria-labelledby="privacy-title">
+					<h2 id="privacy-title">Private by construction</h2>
+					<div class="privacy-grid">
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">01</span>
+							<h3>We don't store your PDF</h3>
+							<p>There is no upload step and no server-side copy. The file is read from disk into this tab's memory.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">02</span>
+							<h3>No accounts, no tracking</h3>
+							<p>No sign-up, no cookies, no analytics, no third-party scripts. The page makes no requests with your document.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">03</span>
+							<h3>Works offline</h3>
+							<p>Splitting runs in a Web Worker with MuPDF compiled to WebAssembly. Once loaded, it needs no connection.</p>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p>LocalPDF · PDF engine: <a href="https://github.com/ArtifexSoftware/mupdf.js" rel="noreferrer noopener" target="_blank">MuPDF.js</a> (AGPL-3.0)</p>
+				<p class="footer-note">
+					Everything runs on your device. ·
+					<a href="https://github.com/Fatihkeskin/LocalPDF" rel="noreferrer noopener" target="_blank">Source code</a>
+					(AGPL-3.0)
+				</p>
+			</footer>
+		</div>
+
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

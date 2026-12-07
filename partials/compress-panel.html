@@ -1,0 +1,99 @@
+<div id="tool">
+	<label class="dropzone" id="dropzone" for="file-input">
+		<span class="dz-icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 16V4" />
+				<path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+				<path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+			</svg>
+		</span>
+		<span class="dz-title">Drop your PDF here</span>
+		<span class="dz-sub">or <span class="dz-link">browse files</span></span>
+		<span class="dz-hint">PDF only · up to 100 MB · stays on this device</span>
+		<input id="file-input" class="sr-only" type="file" accept="application/pdf,.pdf" />
+	</label>
+
+	<div class="file-card" id="file-card" hidden>
+		<span class="file-icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+				<path d="M7 3h7l4 4v14H7z" />
+				<path d="M14 3v4h4" />
+			</svg>
+		</span>
+		<div class="file-meta">
+			<p class="file-name" id="file-name"></p>
+			<p class="file-size" id="file-size"></p>
+		</div>
+		<button class="icon-button" id="remove-file" type="button" aria-label="Remove selected file">
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+				<path d="M6 6l12 12M18 6 6 18" />
+			</svg>
+		</button>
+	</div>
+
+	<div class="notice" id="error" role="alert" hidden>
+		<span class="notice-icon" aria-hidden="true">!</span>
+		<div>
+			<p class="notice-title" id="error-text"></p>
+			<p class="notice-hint" id="error-hint"></p>
+		</div>
+	</div>
+
+	<fieldset class="modes" id="modes">
+		<legend>Compression mode</legend>
+		<div class="mode-grid" id="mode-grid"></div>
+	</fieldset>
+
+	<button class="button primary compress" id="compress-btn" type="button" disabled>Compress PDF</button>
+
+	<div class="progress-panel" id="progress" hidden>
+		<div class="progress-row">
+			<span class="progress-stage" id="progress-stage" aria-live="polite">Starting the engine…</span>
+			<span class="progress-value" id="progress-value">0%</span>
+		</div>
+		<div
+			class="progress-track"
+			id="progress-bar"
+			role="progressbar"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow="0"
+			aria-labelledby="progress-stage"
+		>
+			<div class="progress-fill" id="progress-fill"></div>
+		</div>
+		<p class="progress-hint">Keep this tab open. Large or image-heavy PDFs can take a minute.</p>
+	</div>
+</div>
+
+<section class="result" id="result" hidden aria-live="polite" aria-labelledby="result-title">
+	<div class="result-head">
+		<span class="result-badge" id="result-badge">Done</span>
+		<h2 id="result-title">Your PDF is ready</h2>
+		<p class="result-file" id="result-file"></p>
+	</div>
+
+	<dl class="stats">
+		<div class="stat">
+			<dt>Before</dt>
+			<dd id="stat-before"></dd>
+		</div>
+		<div class="stat">
+			<dt>After</dt>
+			<dd id="stat-after"></dd>
+		</div>
+		<div class="stat stat-accent">
+			<dt>Saved</dt>
+			<dd id="stat-saved"></dd>
+		</div>
+	</dl>
+	<p class="stat-detail" id="stat-detail"></p>
+
+	<div class="checks" id="result-checks"></div>
+	<ul class="warnings" id="warnings" hidden></ul>
+
+	<div class="actions">
+		<a class="button primary" id="download" download>Download PDF</a>
+		<button class="button ghost" id="restart" type="button">Compress another PDF</button>
+	</div>
+</section>

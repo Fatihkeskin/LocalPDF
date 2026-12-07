@@ -1,5 +1,11 @@
 export const MAX_FILE_BYTES = 100 * 1024 * 1024
 
+/** Page tools render every page as a thumbnail, so they cap out lower than compression. */
+export const MAX_PAGE_TOOL_PAGES = 200
+
+/** Longest edge of a rendered thumbnail, in device pixels. */
+export const THUMB_WIDTH = 300
+
 export type Mode = "balanced" | "small" | "quality"
 
 export type ModeInfo = {
@@ -56,14 +62,41 @@ export type CompressResult = {
 
 export type WorkerResult = Omit<CompressResult, "bytes"> & { bytes: ArrayBuffer }
 
-export type WorkerRequest = {
-	type: "compress"
-	file: ArrayBuffer
-	mode: Mode
+/* ----------------------------- page tools ----------------------------- */
+
+export type ThumbnailPage = { page: number; rotate: number }
+
+export type Thumbnail = {
+	page: number
+	rotate: number
+	width: number
+	height: number
+	png: ArrayBuffer
 }
+
+export type PageSource = { name: string; bytes: ArrayBuffer }
+
+export type PagePlanItem = { source: number; page: number; rotate: number }
+
+export type PageOutput = { name: string; items: number[] }
+
+export type OutputFile = { name: string; bytes: ArrayBuffer }
+
+/* ------------------------------- worker ------------------------------- */
+
+export type WorkerRequest =
+	| { type: "compress"; file: ArrayBuffer; mode: Mode }
+	| { type: "thumbs"; bytes: ArrayBuffer; pages: ThumbnailPage[] | "all" }
+	| { type: "pages"; sources: PageSource[]; plan: PagePlanItem[]; outputs: PageOutput[] }
+
+export type WorkerEnvelope = WorkerRequest & { id: number }
 
 export type WorkerResponse =
 	| { type: "ready" }
-	| { type: "progress"; progress: number; stage: string }
-	| { type: "done"; result: WorkerResult }
-	| { type: "error"; message: string }
+	| ({ id: number } & (
+			| { type: "progress"; progress: number; stage: string }
+			| { type: "compressed"; result: WorkerResult }
+			| { type: "thumbs"; pageCount: number; thumbs: Thumbnail[] }
+			| { type: "files"; files: OutputFile[]; notes: string[] }
+			| { type: "error"; message: string }
+	  ))

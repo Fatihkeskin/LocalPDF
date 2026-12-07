@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://localpdf.squish.workers.dev/sitemap.xml
