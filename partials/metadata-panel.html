@@ -1,0 +1,107 @@
+<div id="clean-tool">
+	<label class="dropzone" id="clean-dropzone" for="clean-input">
+		<span class="dz-icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 16V4" />
+				<path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+				<path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+			</svg>
+		</span>
+		<span class="dz-title">Drop your PDF here</span>
+		<span class="dz-sub">or <span class="dz-link">browse files</span></span>
+		<span class="dz-hint">PDF only · up to 100 MB · scanned on this device</span>
+		<input id="clean-input" class="sr-only" type="file" accept="application/pdf,.pdf" />
+	</label>
+
+	<div class="file-card" id="clean-file-card" hidden>
+		<span class="file-icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+				<path d="M7 3h7l4 4v14H7z" />
+				<path d="M14 3v4h4" />
+			</svg>
+		</span>
+		<div class="file-meta">
+			<p class="file-name" id="clean-file-name"></p>
+			<p class="file-size" id="clean-file-size"></p>
+		</div>
+		<button class="icon-button" id="clean-remove" type="button" aria-label="Remove selected file">
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+				<path d="M6 6l12 12M18 6 6 18" />
+			</svg>
+		</button>
+	</div>
+
+	<div class="notice" id="clean-error" role="alert" hidden>
+		<span class="notice-icon" aria-hidden="true">!</span>
+		<div>
+			<p class="notice-title" id="clean-error-text"></p>
+			<p class="notice-hint" id="clean-error-hint"></p>
+		</div>
+	</div>
+
+	<div class="progress-panel" id="clean-progress" hidden>
+		<div class="progress-row">
+			<span class="progress-stage" id="clean-stage" aria-live="polite">Starting the engine…</span>
+			<span class="progress-value" id="clean-value">0%</span>
+		</div>
+		<div
+			class="progress-track"
+			id="clean-bar"
+			role="progressbar"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow="0"
+			aria-labelledby="clean-stage"
+		>
+			<div class="progress-fill" id="clean-fill"></div>
+		</div>
+		<p class="progress-hint">Everything happens in this tab. Keep it open until the scan finishes.</p>
+	</div>
+
+	<section class="scan" id="scan" hidden aria-labelledby="scan-title">
+		<div class="scan-head">
+			<p class="scan-kicker" id="scan-kicker">Scan complete</p>
+			<h2 id="scan-title"></h2>
+			<p class="scan-meta" id="scan-meta"></p>
+		</div>
+		<ul class="traces" id="traces"></ul>
+		<p class="scan-note" id="scan-note" hidden></p>
+		<label class="scan-option" id="attachments-option" hidden>
+			<input type="checkbox" id="clean-attachments" />
+			<span id="attachments-label">Also remove the embedded files</span>
+		</label>
+		<button class="button primary" id="clean-btn" type="button" disabled>Remove metadata and download</button>
+	</section>
+</div>
+
+<section class="result" id="clean-result" hidden aria-live="polite" aria-labelledby="clean-result-title">
+	<div class="result-head">
+		<span class="result-badge" id="clean-badge">Clean</span>
+		<h2 id="clean-result-title">Metadata removed</h2>
+		<p class="result-file" id="clean-result-file"></p>
+	</div>
+
+	<dl class="stats">
+		<div class="stat">
+			<dt>Fields removed</dt>
+			<dd id="clean-stat-removed"></dd>
+		</div>
+		<div class="stat">
+			<dt>XMP packet</dt>
+			<dd id="clean-stat-xmp"></dd>
+		</div>
+		<div class="stat stat-accent">
+			<dt>Metadata left</dt>
+			<dd id="clean-stat-left"></dd>
+		</div>
+	</dl>
+	<p class="stat-detail" id="clean-stat-detail"></p>
+
+	<div class="checks" id="clean-checks"></div>
+	<ul class="warnings" id="clean-warnings" hidden></ul>
+
+	<div class="actions">
+		<a class="button primary" id="clean-download" download>Download clean PDF</a>
+		<button class="button ghost" id="clean-restart" type="button">Clean another PDF</button>
+	</div>
+</section>

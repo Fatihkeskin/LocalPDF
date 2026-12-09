@@ -1,4 +1,5 @@
 import { compressPdf, PdfError } from "./lib/compress"
+import { cleanPdf, inspectPdf } from "./lib/metadata"
 import { renderThumbs, runPagesJob } from "./lib/pages"
 import type { WorkerEnvelope, WorkerResponse } from "./lib/types"
 
@@ -53,6 +54,19 @@ scope.addEventListener("message", (event) => {
 					{ id: message.id, type: "files", files, notes },
 					files.map((file) => file.bytes),
 				)
+				return
+			}
+
+			case "inspect": {
+				const inspection = inspectPdf(new Uint8Array(message.bytes))
+				scope.postMessage({ id: message.id, type: "inspected", inspection })
+				return
+			}
+
+			case "clean": {
+				const result = cleanPdf(new Uint8Array(message.bytes), message.options, report)
+				const bytes = toArrayBuffer(result.bytes)
+				scope.postMessage({ id: message.id, type: "cleaned", result: { ...result, bytes } }, [bytes])
 				return
 			}
 		}

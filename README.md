@@ -8,8 +8,9 @@ A small set of PDF tools that run entirely inside your browser tab. The file you
 - **Organize** — drag pages into a new order, rotate them, delete the ones you don't need, then save a new PDF.
 - **Merge** — combine two or more PDFs into one document, with every page from every file in a single draggable grid.
 - **Split** — turn page ranges (`1-3, 5, 8-10`) into separate PDFs, one per range.
+- **Clean** — read the metadata a PDF carries (author, software, timestamps, XMP, embedded files, scripts, signatures) and download a copy with the document metadata removed.
 
-All four share one engine and one worker. There is no backend, no API endpoint and no upload step anywhere in the app.
+All five share one engine and one worker. There is no backend, no API endpoint and no upload step anywhere in the app.
 
 ## Features
 
@@ -19,6 +20,7 @@ All four share one engine and one worker. There is no backend, no API endpoint a
 - **Safe compression fallback.** If the result would not be smaller, or verification fails, you get your original bytes back with a clear message instead of a broken file.
 - **Verification.** Every compression run re-opens the output and confirms the text layer, links, tags and metadata survived.
 - **Honest limits.** Merging across files keeps text, links and images, but warns that form fields, signatures and cross-file links may not survive.
+- **Metadata you can see.** The Clean tool lists every document field, XMP packet, embedded file, script and signature before anything is removed, then reopens the cleaned copy to confirm the metadata is gone and the pages are intact.
 
 ## How it works
 
@@ -40,6 +42,7 @@ Each tool has its own URL so it can be indexed for its own search intent:
 | `/merge-pdf/` | Merge |
 | `/split-pdf/` | Split |
 | `/organize-pdf/` | Organize pages |
+| `/clean-pdf/` | Clean metadata |
 
 `public/sitemap.xml` and `public/robots.txt` list these; each page carries its own title, description, canonical URL and `SoftwareApplication` JSON-LD.
 
@@ -61,6 +64,7 @@ To host it, upload `dist/` to any static host: serve `.wasm` as `application/was
 - Images above a 70 MP decode ceiling are skipped rather than risk the tab.
 - Split produces one download per range; there is no ZIP packaging.
 - Merging keeps pages, text and links, but PDF form fields and digital signatures are not guaranteed to survive.
+- Cleaning removes document metadata, not page content: visible text is not redacted, and rewriting a signed PDF invalidates its signature.
 - The first run downloads the ~10 MB WASM engine; later runs are served from the browser cache.
 
 ## License

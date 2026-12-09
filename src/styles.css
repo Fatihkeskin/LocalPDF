@@ -996,6 +996,120 @@ a:focus-visible {
 	padding-block: 0.95rem;
 }
 
+/* ---------- metadata scan ---------- */
+
+.scan {
+	margin-top: 1rem;
+	padding: 1rem 1.05rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+	animation: rise 0.28s ease both;
+}
+
+.scan-head {
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.scan-kicker {
+	margin: 0;
+	color: var(--accent);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.scan-head h2 {
+	margin: 0.18rem 0 0;
+	font-family: var(--serif);
+	font-weight: 500;
+	font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+}
+
+.scan-meta {
+	margin: 0.3rem 0 0;
+	color: var(--muted);
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+
+.traces {
+	display: grid;
+	gap: 0.55rem;
+	margin: 0.85rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trace {
+	display: grid;
+	grid-template-columns: minmax(6.5rem, 0.32fr) minmax(0, 1fr);
+	gap: 0.15rem 0.85rem;
+	padding: 0.55rem 0;
+	border-bottom: 1px dashed var(--line);
+}
+
+.trace:last-child {
+	border-bottom: 0;
+	padding-bottom: 0.1rem;
+}
+
+.trace-label {
+	color: var(--muted-2);
+	font-size: 0.72rem;
+	font-weight: 650;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.trace-value {
+	font-family: var(--mono);
+	font-size: 0.82rem;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.trace-note {
+	grid-column: 2;
+	color: var(--muted);
+	font-size: 0.75rem;
+	line-height: 1.45;
+}
+
+.scan-note {
+	margin: 0.9rem 0 0;
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+
+.scan-option {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.95rem;
+	color: var(--muted);
+	font-size: 0.82rem;
+	cursor: pointer;
+}
+
+.scan-option input {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	accent-color: var(--accent);
+}
+
+#clean-btn {
+	width: 100%;
+	margin-top: 1rem;
+}
+
 /* ---------- hub ---------- */
 
 .tool-grid {
@@ -1212,6 +1326,15 @@ code {
 	.mode-grid,
 	.privacy-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.trace {
+		grid-template-columns: 1fr;
+	}
+
+	.trace-value,
+	.trace-note {
+		grid-column: 1;
 	}
 
 	.mode-body {

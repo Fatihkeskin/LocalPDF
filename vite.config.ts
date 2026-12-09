@@ -22,6 +22,19 @@ function htmlIncludes() {
 
 const page = (path: string) => resolve(process.cwd(), path)
 
+/**
+ * Production serves this policy from public/_headers; the dev server sends the
+ * same policy (plus its HMR websocket) so CSP problems show up before deploy.
+ */
+const CONTENT_SECURITY_POLICY =
+	"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; " +
+	"img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; " +
+	"object-src 'none'; base-uri 'none'; form-action 'none'"
+
+const DEV_CONTENT_SECURITY_POLICY =
+	CONTENT_SECURITY_POLICY.replace("connect-src 'self'", "connect-src 'self' ws://localhost:* ws://127.0.0.1:*") +
+	"; frame-ancestors 'none'"
+
 export default defineConfig({
 	plugins: [htmlIncludes()],
 	// Pages live at /compress-pdf/, /merge-pdf/, … so asset URLs must be
@@ -29,6 +42,9 @@ export default defineConfig({
 	base: "/",
 	worker: {
 		format: "es",
+	},
+	server: {
+		headers: { "Content-Security-Policy": DEV_CONTENT_SECURITY_POLICY },
 	},
 	optimizeDeps: {
 		// mupdf ships a prebuilt ESM bundle that locates its .wasm next to itself;
@@ -44,6 +60,7 @@ export default defineConfig({
 				merge: page("merge-pdf/index.html"),
 				split: page("split-pdf/index.html"),
 				organize: page("organize-pdf/index.html"),
+				clean: page("clean-pdf/index.html"),
 			},
 		},
 	},

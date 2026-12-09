@@ -6,19 +6,15 @@
 		<title>LocalPDF — PDF tools that never upload your files</title>
 		<meta
 			name="description"
-			content="Compress, merge, split and reorganise PDFs in your browser. Your files never leave your device: no uploads, no accounts, no tracking."
+			content="Compress, merge, split, reorganize and clean PDFs in your browser. Your files never leave your device: no uploads, no accounts, no tracking."
 		/>
 		<meta name="theme-color" content="#f7f5ef" />
 		<meta name="referrer" content="no-referrer" />
 		<link rel="canonical" href="https://localpdf.squish.workers.dev/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="LocalPDF — PDF tools that never upload your files" />
-		<meta property="og:description" content="Compress, merge, split and reorganise PDFs in your browser. No uploads, no accounts, no tracking." />
+		<meta property="og:description" content="Compress, merge, split, reorganize and clean PDFs in your browser. No uploads, no accounts, no tracking." />
 		<meta property="og:url" content="https://localpdf.squish.workers.dev/" />
-		<meta
-			http-equiv="Content-Security-Policy"
-			content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
-		/>
 		<link
 			rel="icon"
 			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b5e46'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M18 8v4h4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"
@@ -43,7 +39,7 @@
 				<section class="hero">
 					<h1>PDF tools that stay<br /><em>in your browser.</em></h1>
 					<p class="lede">
-						Compress, merge, split and reorganise PDFs inside this tab using WebAssembly. There is no upload step, no
+						Compress, merge, split, reorganize and clean PDFs inside this tab using WebAssembly. There is no upload step, no
 						account and no tracking — not even a file name leaves your device.
 					</p>
 				</section>
@@ -65,8 +61,13 @@
 						<span class="tool-card-arrow" aria-hidden="true">→</span>
 					</a>
 					<a class="tool-card" href="/organize-pdf/">
-						<span class="tool-card-title">Organise pages</span>
+						<span class="tool-card-title">Organize pages</span>
 						<span class="tool-card-desc">Drag pages into a new order, rotate them or delete what you don't need.</span>
+						<span class="tool-card-arrow" aria-hidden="true">→</span>
+					</a>
+					<a class="tool-card" href="/clean-pdf/">
+						<span class="tool-card-title">Clean metadata</span>
+						<span class="tool-card-desc">See the author, software, dates and hidden extras in a PDF, then remove them.</span>
 						<span class="tool-card-arrow" aria-hidden="true">→</span>
 					</a>
 				</nav>

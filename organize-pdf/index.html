@@ -6,7 +6,7 @@
 		<title>Reorder, rotate and delete PDF pages — LocalPDF</title>
 		<meta
 			name="description"
-			content="Organise PDF pages in your browser: drag to reorder, rotate, delete, then save a new file. Thumbnails are rendered on your device."
+			content="Organize PDF pages in your browser: drag to reorder, rotate, delete, then save a new file. Thumbnails are rendered on your device."
 		/>
 		<meta name="theme-color" content="#f7f5ef" />
 		<meta name="referrer" content="no-referrer" />
@@ -15,10 +15,6 @@
 		<meta property="og:title" content="Reorder, rotate and delete PDF pages — LocalPDF" />
 		<meta property="og:description" content="Drag pages into order, rotate and delete them, then save. No upload." />
 		<meta property="og:url" content="https://localpdf.squish.workers.dev/organize-pdf/" />
-		<meta
-			http-equiv="Content-Security-Policy"
-			content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
-		/>
 		<link
 			rel="icon"
 			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b5e46'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M18 8v4h4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"
@@ -27,7 +23,7 @@
 			{
 				"@context": "https://schema.org",
 				"@type": "SoftwareApplication",
-				"name": "LocalPDF — Organise PDF pages",
+				"name": "LocalPDF — Organize PDF pages",
 				"applicationCategory": "UtilitiesApplication",
 				"operatingSystem": "Any modern browser",
 				"url": "https://localpdf.squish.workers.dev/organize-pdf/",
@@ -65,10 +61,11 @@
 					<a class="tab" href="/merge-pdf/">Merge</a>
 					<a class="tab" href="/split-pdf/">Split</a>
 					<a class="tab" href="/organize-pdf/" aria-current="page">Organize</a>
+					<a class="tab" href="/clean-pdf/">Clean</a>
 				</nav>
 
 				<section class="workspace" aria-labelledby="tool-title">
-					<h2 class="sr-only" id="tool-title">Organise PDF pages</h2>
+					<h2 class="sr-only" id="tool-title">Organize PDF pages</h2>
 					<div id="panel-pages" data-active-tool="organize">
 						<!-- @include partials/pages-panel.html -->
 					</div>

@@ -82,12 +82,45 @@ export type PageOutput = { name: string; items: number[] }
 
 export type OutputFile = { name: string; bytes: ArrayBuffer }
 
+/* ----------------------------- metadata ------------------------------- */
+
+export type InspectionField = { key: string; label: string; value: string }
+
+export type PdfInspection = {
+	pageCount: number
+	version: string
+	size: number
+	fields: InspectionField[]
+	xmp: boolean
+	javascript: boolean
+	signatures: boolean
+	attachments: string[]
+	language: string | null
+}
+
+export type CleanOptions = { attachments: boolean }
+
+export type CleanReport = {
+	originalSize: number
+	outputSize: number
+	removed: string[]
+	xmpRemoved: boolean
+	attachmentsRemoved: string[]
+	pageCount: number
+	textKept: boolean
+	warnings: string[]
+}
+
+export type CleanResult = CleanReport & { bytes: ArrayBuffer }
+
 /* ------------------------------- worker ------------------------------- */
 
 export type WorkerRequest =
 	| { type: "compress"; file: ArrayBuffer; mode: Mode }
 	| { type: "thumbs"; bytes: ArrayBuffer; pages: ThumbnailPage[] | "all" }
 	| { type: "pages"; sources: PageSource[]; plan: PagePlanItem[]; outputs: PageOutput[] }
+	| { type: "inspect"; bytes: ArrayBuffer }
+	| { type: "clean"; bytes: ArrayBuffer; options: CleanOptions }
 
 export type WorkerEnvelope = WorkerRequest & { id: number }
 
@@ -98,5 +131,7 @@ export type WorkerResponse =
 			| { type: "compressed"; result: WorkerResult }
 			| { type: "thumbs"; pageCount: number; thumbs: Thumbnail[] }
 			| { type: "files"; files: OutputFile[]; notes: string[] }
+			| { type: "inspected"; inspection: PdfInspection }
+			| { type: "cleaned"; result: CleanResult }
 			| { type: "error"; message: string }
 	  ))

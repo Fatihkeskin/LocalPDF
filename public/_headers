@@ -1,13 +1,29 @@
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
   Permissions-Policy: geolocation=(), microphone=(), camera=()
 
+/
+  Cache-Control: no-cache
+
 /index.html
   Cache-Control: no-cache
 
-/*/index.html
+/compress-pdf/
+  Cache-Control: no-cache
+
+/merge-pdf/
+  Cache-Control: no-cache
+
+/split-pdf/
+  Cache-Control: no-cache
+
+/organize-pdf/
+  Cache-Control: no-cache
+
+/clean-pdf/
   Cache-Control: no-cache
 
 /assets/*

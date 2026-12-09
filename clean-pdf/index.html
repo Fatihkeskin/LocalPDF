@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Remove PDF metadata and see what your file reveals — LocalPDF</title>
+		<meta
+			name="description"
+			content="See the author, software, timestamps, XMP, scripts and attached files hiding in a PDF, then download a copy with the metadata removed. Runs in your browser; nothing is uploaded."
+		/>
+		<meta name="theme-color" content="#f7f5ef" />
+		<meta name="referrer" content="no-referrer" />
+		<link rel="canonical" href="https://localpdf.squish.workers.dev/clean-pdf/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Remove PDF metadata and see what your file reveals — LocalPDF" />
+		<meta property="og:description" content="Scan the hidden metadata in a PDF and download a cleaned copy. No upload." />
+		<meta property="og:url" content="https://localpdf.squish.workers.dev/clean-pdf/" />
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b5e46'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M18 8v4h4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E"
+		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "LocalPDF — Clean PDF metadata",
+				"applicationCategory": "UtilitiesApplication",
+				"operatingSystem": "Any modern browser",
+				"url": "https://localpdf.squish.workers.dev/clean-pdf/",
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+				"description": "Inspect and remove the metadata a PDF carries, entirely in your browser."
+			}
+		</script>
+	</head>
+	<body data-tool="clean">
+		<div class="page">
+			<header class="site-header">
+				<a class="brand" href="/" aria-label="LocalPDF home">
+					<span class="brand-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+							<path d="M7 3h7l4 4v14H7z" />
+							<path d="M14 3v4h4" />
+						</svg>
+					</span>
+					<span>LocalPDF</span>
+				</a>
+				<span class="badge-local"><span class="dot" aria-hidden="true"></span>100% local</span>
+			</header>
+
+			<main>
+				<section class="hero">
+					<h1>See what your PDF<br /><em>says about you.</em></h1>
+					<p class="lede">
+						Most documents carry the account they were saved under, the software and machine that wrote them,
+						editing timestamps, and sometimes a location or a copy of another file. This page lists those traces
+						and gives you a copy without them — read here, in this tab.
+					</p>
+				</section>
+
+				<nav class="tool-tabs" aria-label="PDF tools">
+					<a class="tab" href="/compress-pdf/">Compress</a>
+					<a class="tab" href="/merge-pdf/">Merge</a>
+					<a class="tab" href="/split-pdf/">Split</a>
+					<a class="tab" href="/organize-pdf/">Organize</a>
+					<a class="tab" href="/clean-pdf/" aria-current="page">Clean</a>
+				</nav>
+
+				<section class="workspace" aria-labelledby="tool-title">
+					<h2 class="sr-only" id="tool-title">See and remove the metadata in a PDF</h2>
+					<div id="panel-clean">
+						<!-- @include partials/metadata-panel.html -->
+					</div>
+				</section>
+
+				<section class="details" aria-labelledby="details-title">
+					<h2 id="details-title">The properties panel, with the lid off</h2>
+					<p>
+						A PDF's document information dictionary holds a title, an author, a subject, keywords, the app that
+						created it, the library that produced it, and two timestamps. Adobe's XMP packet can carry far more:
+						edit history, the camera, the device and sometimes coordinates. Attachments and scripts ride along in
+						the same file. The scan reads all of that with MuPDF inside a Web Worker and shows it as a list, so a
+						confidential file can be checked without handing it to a website.
+					</p>
+					<h2>What the clean copy removes</h2>
+					<p>
+						The cleaned copy drops the eight standard fields, the XMP packet and — if you tick the box — any files
+						embedded in the document. Then the whole file is rebuilt with garbage collection, so the old values
+						are not left behind as unreferenced bytes. Page content is copied as it is: text, images, links and
+						accessibility tags stay, and the result panel says whether the pages and the text layer came back
+						unchanged.
+					</p>
+					<h2>What it cannot do</h2>
+					<p>
+						This is not redaction. Text that is visible on a page is still visible in the cleaned copy, even if
+						someone covered it with a black box in another editor. Encrypted PDFs are refused, and a digital
+						signature cannot survive a rewrite — the result tells you when that applies.
+					</p>
+				</section>
+
+				<section class="faq" aria-labelledby="faq-title">
+					<h2 id="faq-title">Questions</h2>
+					<h3>Is my PDF uploaded?</h3>
+					<p>No. The file is read into this tab's memory, scanned and rewritten by WebAssembly in a Web Worker. There is no upload endpoint.</p>
+					<h3>What exactly counts as metadata?</h3>
+					<p>Title, Author, Subject, Keywords, Creator, Producer, creation and modification dates, the XMP packet, and any files embedded in the document. The scan lists every one it finds.</p>
+					<h3>Does cleaning change the pages?</h3>
+					<p>No. Only document-level data is removed. The text, images, links and tags on the pages are copied over, and the tool reopens its own output to check the page count and the first page's text.</p>
+					<h3>Will the file get smaller?</h3>
+					<p>Usually a little, sometimes not at all. Removing metadata is not compression, and a full rewrite can even add a few bytes. Use Compress afterwards if size is the goal.</p>
+					<h3>Can it remove a password?</h3>
+					<p>No. Password-protected files are refused, like in the other tools. Remove the password first, then clean it.</p>
+					<h3>Does it remove JavaScript or embedded files?</h3>
+					<p>Embedded files can be removed with the checkbox. JavaScript is document code rather than metadata, so it stays — the scan warns you when a file contains any.</p>
+					<h3>Is this the same as redaction?</h3>
+					<p>No. Redaction deletes visible content from the page; this tool deletes the data around it. Text you can read in the document is still readable in the cleaned copy.</p>
+				</section>
+
+				<section class="privacy" aria-labelledby="privacy-title">
+					<h2 id="privacy-title">Private by construction</h2>
+					<div class="privacy-grid">
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">01</span>
+							<h3>We don't store your PDF</h3>
+							<p>There is no upload step and no server-side copy. The file is read from disk into this tab's memory.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">02</span>
+							<h3>No accounts, no tracking</h3>
+							<p>No sign-up, no cookies, no analytics, no third-party scripts. The page makes no requests with your document.</p>
+						</div>
+						<div class="privacy-item">
+							<span class="privacy-num" aria-hidden="true">03</span>
+							<h3>Works offline</h3>
+							<p>The scan and the rewrite run in a Web Worker with MuPDF compiled to WebAssembly. Once loaded, they need no connection.</p>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p>LocalPDF · PDF engine: <a href="https://github.com/ArtifexSoftware/mupdf.js" rel="noreferrer noopener" target="_blank">MuPDF.js</a> (AGPL-3.0)</p>
+				<p class="footer-note">
+					Everything runs on your device. ·
+					<a href="https://github.com/Fatihkeskin/LocalPDF" rel="noreferrer noopener" target="_blank">Source code</a>
+					(AGPL-3.0)
+				</p>
+			</footer>
+		</div>
+
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

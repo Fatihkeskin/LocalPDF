@@ -1,5 +1,6 @@
 import "./styles.css"
 import { initCompressTool } from "./compress-tool"
+import { initCleanTool } from "./metadata-tool"
 import { initPagesTool, type PagesTool } from "./pages-tool"
 
 /**
@@ -12,6 +13,8 @@ const tool = document.body.dataset.tool
 
 if (tool === "compress") {
 	initCompressTool()
+} else if (tool === "clean") {
+	initCleanTool()
 } else if (tool && pageTools.includes(tool as PagesTool)) {
 	initPagesTool()
 }

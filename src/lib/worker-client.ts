@@ -1,9 +1,12 @@
 import {
+	type CleanOptions,
+	type CleanResult,
 	type Mode,
 	type OutputFile,
 	type PageOutput,
 	type PagePlanItem,
 	type PageSource,
+	type PdfInspection,
 	type ProgressReporter,
 	type Thumbnail,
 	type ThumbnailPage,
@@ -129,4 +132,20 @@ export async function runPagesWithWorker(
 	const response = await send({ type: "pages", sources, plan, outputs }, progress)
 	if (response.type !== "files") throw new Error("The engine returned an unexpected response.")
 	return { files: response.files, notes: response.notes }
+}
+
+export async function inspectWithWorker(bytes: ArrayBuffer, progress: ProgressReporter): Promise<PdfInspection> {
+	const response = await send({ type: "inspect", bytes }, progress)
+	if (response.type !== "inspected") throw new Error("The engine returned an unexpected response.")
+	return response.inspection
+}
+
+export async function cleanWithWorker(
+	bytes: ArrayBuffer,
+	options: CleanOptions,
+	progress: ProgressReporter,
+): Promise<CleanResult> {
+	const response = await send({ type: "clean", bytes, options }, progress)
+	if (response.type !== "cleaned") throw new Error("The engine returned an unexpected response.")
+	return response.result
 }
